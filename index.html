@@ -1,0 +1,674 @@
+```html
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ລາຍຊື່ລູກຄ້າ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Noto Sans Lao',sans-serif;
+}
+
+body{
+background:linear-gradient(180deg,#eef2ff,#f8fafc);
+padding:18px;
+min-height:100vh;
+}
+
+.header{
+text-align:center;
+margin-bottom:20px;
+}
+
+.logo{
+width:90px;
+height:90px;
+margin:auto;
+border-radius:50%;
+background:linear-gradient(135deg,#7c3aed,#ec4899);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:40px;
+box-shadow:0 12px 30px rgba(124,58,237,.25);
+margin-bottom:15px;
+}
+
+h1{
+font-size:30px;
+font-weight:700;
+color:#111827;
+}
+
+.subtitle{
+margin-top:8px;
+font-size:15px;
+color:#6b7280;
+}
+
+.search{
+margin-bottom:18px;
+}
+
+.search input{
+width:100%;
+padding:16px;
+border:none;
+outline:none;
+border-radius:20px;
+background:#fff;
+font-size:16px;
+box-shadow:0 8px 24px rgba(0,0,0,.08);
+}
+
+#list{
+display:flex;
+flex-direction:column;
+gap:14px;
+}
+
+.card{
+background:white;
+padding:18px;
+border-radius:24px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.name{
+font-size:20px;
+font-weight:700;
+color:#111827;
+margin-bottom:8px;
+}
+
+.phone{
+font-size:15px;
+color:#6b7280;
+margin-bottom:14px;
+word-break:break-all;
+}
+
+.btn{
+display:block;
+text-align:center;
+text-decoration:none;
+padding:16px;
+border-radius:18px;
+background:linear-gradient(135deg,#22c55e,#16a34a);
+color:white;
+font-size:18px;
+font-weight:700;
+}
+
+.btn:active{
+transform:scale(.98);
+}
+
+.footer{
+text-align:center;
+margin-top:20px;
+font-size:14px;
+color:#94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<div class="logo">📞</div>
+<h1>ລາຍຊື່ລູກຄ້າ</h1>
+<p class="subtitle">
+ກົດຕິດຕໍ່ເພື່ອໂທຫາລູກຄ້າ
+</p>
+</div>
+
+<div class="search">
+<input
+type="text"
+id="search"
+placeholder="ຄົ້ນຫາຊື່ ຫຼື ເບີໂທ..."
+>
+</div>
+
+<div id="list"></div>
+
+<div class="footer">
+ລະບົບລູກຄ້າ
+</div>
+
+<script>
+
+const customers = [
+
+{
+name:"ໂຊພຽບ ນວນ",
+phone:"+8562099519619"
+},
+{
+name:"ຄຳ ໄຊ",
+phone:"+8562077610761"
+},
+{
+name:"sone singhalart",
+phone:"+8562057159977"
+},
+{
+name:"chin air",
+phone:"+8562058274908"
+},
+{
+name:"ວັນທະລັງສີ ປິ່ວແກ້ວປະເສີດ",
+phone:"+8562022691789"
+},
+{
+name:"ສົມພະໄທ ຈັນທະລັງສີ",
+phone:"+8562077161637"
+},
+{
+name:"ວັນຊະນະ ເທບວົງສາ",
+phone:"+8562095979556"
+},
+{
+name:"na na",
+phone:"+8562058888840"
+},
+{
+name:"ptໂພເງິນ ptບຸນໄພວັນ",
+phone:"+8562095376614"
+},
+{
+name:"ອາລິຍະວົງ ສີລາເພັດ",
+phone:"+8562057889980"
+},
+{
+name:"ອານຸໄຊ ແກ້ວບຸນພັນ",
+phone:"+8562077999115"
+},
+{
+name:"TEMDUANG PHOMMAHANE",
+phone:"+8562059289463"
+},
+{
+name:"ດາວພະຈັນ ພຸດທະວົງ",
+phone:"+8562056361222"
+},
+{
+name:"Jisu Jeon",
+phone:"+8562099288893"
+},
+{
+name:"jenny patterson",
+phone:"+8562054852098"
+},
+{
+name:"ສີດາຈັນ ສຸທໍາມະວົງ",
+phone:"+8562092815332"
+},
+{
+name:"ທີລະນັນ ສູນດາລາ",
+phone:"+8562088565599"
+},
+{
+name:"ພູເພັດ",
+phone:"+8562052995402"
+},
+{
+name:"ໄມຄີ່ນ ວົງໄຊຍະລາດ",
+phone:"+8562098704042"
+},
+{
+name:"ຕ້ອຍ ດວງທອງລາ",
+phone:"+8562023653914"
+},
+{
+name:"jai yang",
+phone:"+8562078134473"
+},
+{
+name:"do do",
+phone:"+8562077995723"
+},
+{
+name:"ລັດທະພົນ ສີສຸພອນ",
+phone:"+8562059366154"
+},
+{
+name:"ka keodonephai",
+phone:"+8562029957587"
+},
+{
+name:"Owe AUDI",
+phone:"+8562023059834"
+},
+{
+name:"maliphone chanthanakhone",
+phone:"+8562055755221"
+},
+{
+name:"anto itthi",
+phone:"+8562051526040"
+},
+{
+name:"soukanya southivong",
+phone:"+8562052207941"
+},
+{
+name:"ບຸນທຳ ແກ້ວວິໄລພອນ",
+phone:"+8562096554736"
+},
+{
+name:"ທ້າວດອນໄຊ ຫຼວງສີອາໄພ",
+phone:"+8562054444461"
+},
+{
+name:"ສຸລິຍາ ຫລວງສະຫວ່າງ",
+phone:"+8562092565656"
+},
+{
+name:"Soulaluck phongpachith",
+phone:"+8562058586556"
+},
+{
+name:"ວຽງມາລາ ສີວໍລະວົງ",
+phone:"+8562023222919"
+},
+{
+name:"thidavanh picky",
+phone:"+8562099340190"
+},
+{
+name:"本华 佃",
+phone:"+8562097993299"
+},
+{
+name:"Avitar Manitha",
+phone:"+8562028382062"
+},
+{
+name:"Xaynaphone Senesounthone",
+phone:"+8562077436903"
+},
+{
+name:"ທ ວົງ ຫານປະດິດ",
+phone:"+8562077788058"
+},
+{
+name:"souk Chalernsouk",
+phone:"+8562099141414"
+},
+{
+name:"ນິລາວັນ ຈະເລີນພົນມີໄຊ",
+phone:"+8562029804420"
+},
+{
+name:"pheng",
+phone:"+8562092227560"
+},
+{
+name:"Niisa Phakonekham",
+phone:"+8562077665589"
+},
+{
+name:"Jo Inthaya",
+phone:"+8562098217131"
+},
+{
+name:"Tom TOM",
+phone:"+8562022224577"
+},
+{
+name:"Ms. Anita SIHALATH",
+phone:"+8562059594445"
+},
+{
+name:"Johnny Liembounhueang",
+phone:"+8562055962833"
+},
+{
+name:"pern sisavanh",
+phone:"+8562052333191"
+},
+{
+name:"santi bounhueang",
+phone:"+8562052551882"
+},
+{
+name:"ນ. ມະນີວອນ ມິຕາໄລ",
+phone:"+8562055444924"
+},
+{
+name:"ອິນປັນ ຫມື່ນສະແຫວງ",
+phone:"+8562078978994"
+},
+{
+name:"ຄຳຫມັ້ນ ຈັນງາຄຳ",
+phone:"+8562095252797"
+},
+{
+name:"Toby Vongphasouk",
+phone:"+8562022215585"
+},
+{
+name:"phutthaly keomanivong",
+phone:"+8562055145932"
+},
+{
+name:"Thavixay Chitpasong",
+phone:"+8562055556246"
+},
+{
+name:"bee ຄຳພັນເພັງ",
+phone:"+8562058556500"
+},
+{
+name:"Mone khounvilay",
+phone:"+8562076549129"
+},
+{
+name:"july Pasertsanit",
+phone:"+8562059999592"
+},
+{
+name:"Vieng bong",
+phone:"+8562022232561"
+},
+{
+name:"ນ.ຟອງສະຫມຸດ ນະພາພອນ",
+phone:"+8562099428876"
+},
+{
+name:"Pete svn",
+phone:"+8562058882998"
+},
+{
+name:"somchai ppp",
+phone:"+8562055884977"
+},
+{
+name:"likhith xiong",
+phone:"+8562091176972"
+},
+{
+name:"ສຸກມະໂນ ມະນີວົງ",
+phone:"+8562057958855"
+},
+{
+name:"Alex phimmueang",
+phone:"+8562029257772"
+},
+{
+name:"ອຸດົມ ກົງແສງດາລາ",
+phone:"+8562022227335"
+},
+{
+name:"viengviphou xayaso",
+phone:"+8562097797744"
+},
+{
+name:"Lattana Phoxay",
+phone:"+8562055619651"
+},
+{
+name:"lay xayasack",
+phone:"+8562052186183"
+},
+{
+name:"Bobby Glavessig",
+phone:"+8562094469096"
+},
+{
+name:"ພອນພະຈັນ ຖາວອນ",
+phone:"+8562056956954"
+},
+{
+name:"ພອນສະຫວັນ ພີມສາລາດ",
+phone:"+8562056631469"
+},
+{
+name:"oto boupha",
+phone:"+8562059965536"
+},
+{
+name:"kob Thammavongsa",
+phone:"+8562095595409"
+},
+{
+name:"KANYAPHET SOUNNALATH",
+phone:"+8562054554544"
+},
+{
+name:"thonglee vue",
+phone:"+8562078796166"
+},
+{
+name:"ຕົ່ງ ສູນດາລັກ",
+phone:"+8562095453945"
+},
+{
+name:"11",
+phone:"+8562056976558"
+},
+{
+name:"ທ້າວ.ອໍ ສີບຸນເພັງ",
+phone:"+8562091131932"
+},
+{
+name:"ໄມຄີ່ນ ວົງໄຊຍະລາດ",
+phone:"+8562098704042"
+},
+{
+name:"ຕ້ອຍ ດວງທອງລາ",
+phone:"+8562023653914"
+},
+{
+name:"jai yang",
+phone:"+8562078134473"
+},
+{
+name:"do do",
+phone:"+8562077995723"
+},
+{
+name:"ລັດທະພົນ ສີສຸພອນ",
+phone:"+8562059366154"
+},
+{
+name:"ka keodonephai",
+phone:"+8562029957587"
+},
+{
+name:"Owe AUDI",
+phone:"+8562023059834"
+},
+{
+name:"maliphone chanthanakhone",
+phone:"+8562055755221"
+},
+{
+name:"anto itthi",
+phone:"+8562051526040"
+},
+{
+name:"soukanya southivong",
+phone:"+8562052207941"
+},
+{
+name:"ບຸນທຳ ແກ້ວວິໄລພອນ",
+phone:"+8562096554736"
+},
+{
+name:"ທ້າວດອນໄຊ ຫຼວງສີອາໄພ",
+phone:"+8562054444461"
+},
+{
+name:"ສຸລິຍາ ຫລວງສະຫວ່າງ",
+phone:"+8562092565656"
+},
+{
+name:"ພູເພັດ",
+phone:"+8562052995402"
+},
+{
+name:"Soulaluck phongpachith",
+phone:"+8562058586556"
+},
+{
+name:"ວຽງມາລາ ສີວໍລະວົງ",
+phone:"+8562023222919"
+},
+{
+name:"thidavanh picky",
+phone:"+8562099340190"
+},
+{
+name:"本华 佃",
+phone:"+8562097993299"
+},
+{
+name:"Avitar Manitha",
+phone:"+8562028382062"
+},
+{
+name:"Xaynaphone Senesounthone",
+phone:"+8562077436903"
+},
+{
+name:"ທ ວົງ ຫານປະດິດ",
+phone:"+8562077788058"
+},
+{
+name:"souk Chalernsouk",
+phone:"+8562099141414"
+},
+{
+name:"ນິລາວັນ ຈະເລີນພົນມີໄຊ",
+phone:"+8562029804420"
+},
+{
+name:"pheng",
+phone:"+8562092227560"
+},
+{
+name:"Vong",
+phone:""
+},
+{
+name:"Niisa Phakonekham",
+phone:"+8562077665589"
+},
+{
+name:"Jo Inthaya",
+phone:"+8562098217131"
+},
+{
+name:"Tom TOM",
+phone:"+8562022224577"
+},
+{
+name:"Ms. Anita SIHALATH",
+phone:"+8562059594445"
+},
+{
+name:"Johnny Liembounhueang",
+phone:"+8562055962833"
+},
+{
+name:"pern sisavanh",
+phone:"+8562052333191"
+},
+{
+name:"santi bounhueang",
+phone:"+8562052551882"
+},
+{
+name:"ນ. ມະນີວອນ ມິຕາໄລ",
+phone:"+8562055444924"
+},
+{
+name:"ອິນປັນ ຫມື່ນສະແຫວງ",
+phone:"+8562078978994"
+},
+{
+name:"ຄຳຫມັ້ນ ຈັນງາຄຳ",
+phone:"+8562095252797"
+},
+{
+name:"Toby Vongphasouk",
+phone:"+8562022215585"
+}
+];
+
+const list = document.getElementById("list");
+
+function render(customersData){
+
+list.innerHTML = "";
+
+customersData.forEach(customer => {
+
+list.innerHTML += `
+<div class="card">
+
+<div class="name">
+${customer.name || "ບໍ່ມີຊື່"}
+</div>
+
+<div class="phone">
+${customer.phone}
+</div>
+
+<a class="btn" href="tel:${customer.phone}">
+📞 ຕິດຕໍ່
+</a>
+
+</div>
+`;
+
+});
+
+}
+
+render(customers);
+
+document
+.getElementById("search")
+.addEventListener("input", function(){
+
+const keyword = this.value.toLowerCase();
+
+const filtered = customers.filter(customer => {
+
+const name =
+(customer.name || "")
+.toLowerCase();
+
+const phone =
+(customer.phone || "");
+
+return (
+name.includes(keyword) ||
+phone.includes(keyword)
+);
+
+});
+
+render(filtered);
+
+});
+
+</script>
+
+</body>
+</html>
+
+
+
